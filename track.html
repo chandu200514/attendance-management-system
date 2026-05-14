@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyTracker - Track Attendance</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <style>
+        .track-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+        }
+        .subject-details h4 {
+            margin-bottom: 0.25rem;
+            font-size: 1.25rem;
+        }
+        .subject-details p {
+            font-size: 0.875rem;
+        }
+        .action-btns {
+            display: flex;
+            gap: 1rem;
+        }
+        .action-btns .btn {
+            min-width: 100px;
+        }
+        .status-badge {
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+        }
+        .date-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
+        }
+        @media (max-width: 768px) {
+            .track-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+            }
+            .action-btns {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div id="sidebar-container"></div>
+        <main class="main-content">
+            <div id="topnav-container"></div>
+            
+            <div class="content-padding animate-fade-in">
+                <div class="date-selector glass">
+                    <label style="font-weight: 600;">Select Date:</label>
+                    <input type="date" id="track-date" class="form-control" style="max-width: 200px;">
+                    <span id="day-of-week" style="color: var(--text-secondary); font-weight: 500;"></span>
+                </div>
+
+                <div id="classes-container">
+                    <!-- Injected by JS based on schedule -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" style="position: fixed; bottom: 20px; right: 20px; background: var(--success); color: white; padding: 1rem 2rem; border-radius: 0.5rem; transform: translateY(100px); opacity: 0; transition: all 0.3s ease; z-index: 1000; box-shadow: var(--shadow-lg);">
+        Saved!
+    </div>
+
+    <script src="js/store.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/track.js"></script>
+</body>
+</html>
